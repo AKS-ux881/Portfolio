@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0e0f10;
+  --bone: #efece4;
+  --volt: #d6ff3f;
+  --pad: clamp(20px, 4vw, 56px);
+}
+
+html { background: var(--ink); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+html.is-loading, html.is-loading body { overflow: hidden; }
+
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--volt); color: var(--ink); }
+
+.pad { padding-left: var(--pad); padding-right: var(--pad); }
+
+/* Display type: heavy, tight, uppercase, in the spirit of Ochi */
+.display {
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-stretch: 100%;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.02em; }
+
+/* line-mask reveal helper */
+.mask { overflow: hidden; display: block; }
+.mask > span { display: block; will-change: transform; }
+
+/* custom cursor */
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+}
+
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none;
+  width: 0; height: 0;
+}
+.cursor-dot {
+  position: absolute; left: 0; top: 0;
+  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 999px;
+  background: var(--bone); mix-blend-mode: difference;
+  transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1),
+              margin .35s cubic-bezier(.2,.8,.2,1), background .25s;
+  display: grid; place-items: center;
+}
+.cursor-label {
+  font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500;
+  color: var(--ink); opacity: 0; transition: opacity .2s; white-space: nowrap;
+}
+.cursor.is-view .cursor-dot {
+  width: 96px; height: 96px; margin: -48px 0 0 -48px; background: var(--volt); mix-blend-mode: normal;
+}
+.cursor.is-view .cursor-label { opacity: 1; }
+.cursor.is-link .cursor-dot { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+
+/* marquee */
+.marquee-track { display: flex; width: max-content; will-change: transform; }
+
+/* project card art */
+.art-line { stroke: currentColor; fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+/* nav underline */
+.u-link { position: relative; display: inline-block; }
+.u-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: right;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.u-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

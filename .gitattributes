@@ -1,0 +1,19 @@
+# Normalise line endings: store LF in the repo, so Windows and Mac/Linux checkouts match
+* text=auto eol=lf
+
+# Binary files: never convert or diff as text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.woff binary
+*.woff2 binary
+
+# Keep the lockfile out of diffs (it is huge and machine-generated)
+package-lock.json -diff
