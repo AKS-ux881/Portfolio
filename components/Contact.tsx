@@ -25,12 +25,13 @@ export default function Contact() {
   return (
     <section id="contact" ref={root} className="pad relative bg-bone pb-8 pt-[clamp(80px,12vw,180px)] text-ink">
       <p className="mono mb-8 text-xs uppercase text-ink/60">( Contact )</p>
-      <div className="relative">
+      <div>
         <h2 className="c-title display text-[clamp(56px,14.5vw,260px)]">
           <span className="mask"><span className="c-line">Let&apos;s work</span></span>
           <span className="mask"><span className="c-line">together</span></span>
         </h2>
-        <div className="mt-10 md:absolute md:right-[1%] md:top-[56%] md:mt-0">
+        {/* Own row, right-aligned: sits in normal flow so it can never overlap the heading */}
+        <div className="mt-10 flex justify-end md:mt-14">
           <Magnetic strength={0.4}>
             <a
               href={`mailto:${site.email}`}
